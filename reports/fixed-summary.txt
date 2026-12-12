@@ -1,0 +1,8 @@
+=== FIXED ===
+Bandit: 0 findings; {}; errors=0
+ZAP: 5 alert records; {'1': 4, '0': 1}; riskcode 0=Info 1=Low 2=Medium 3=High
+90004 Low (Medium) Cross-Origin-Embedder-Policy Header Missing or Invalid instances= 3
+90004 Low (Medium) Cross-Origin-Opener-Policy Header Missing or Invalid instances= 3
+90004 Low (Medium) Cross-Origin-Resource-Policy Header Missing or Invalid instances= 5
+10063 Low (Medium) Permissions Policy Header Not Set instances= 3
+10049 Informational (Medium) Non-Storable Content instances= 4

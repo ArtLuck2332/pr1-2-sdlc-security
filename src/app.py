@@ -11,20 +11,29 @@ TICKETS = ({'id': 14, 'title': 'Printer maintenance', 'status': 'open'},
 
 
 def digest(text):
-    return hashlib.md5(text.encode('utf-8')).hexdigest()
+    return hashlib.sha256(text.encode('utf-8')).hexdigest()
 
 
 def validate_status(value):
-    assert value in ('all', 'open', 'closed')
+    if value not in ('all', 'open', 'closed'):
+        raise ValueError('Invalid status')
     return value
 
 
 class Handler(BaseHTTPRequestHandler):
+    server_version = "HelpDeskLab"
+    sys_version = ""
+
     def respond(self, status, body, content_type):
         raw = body.encode('utf-8')
         self.send_response(status)
         self.send_header('Content-Type', content_type)
         self.send_header('Content-Length', str(len(raw)))
+        self.send_header('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
+        self.send_header('X-Frame-Options', 'DENY')
+        self.send_header('X-Content-Type-Options', 'nosniff')
+        self.send_header('Referrer-Policy', 'no-referrer')
+        self.send_header('Cache-Control', 'no-store')
         self.end_headers()
         self.wfile.write(raw)
 
@@ -35,7 +44,7 @@ class Handler(BaseHTTPRequestHandler):
         elif route.path == '/tickets':
             try:
                 status = validate_status(parse_qs(route.query).get('status', ['all'])[0])
-            except (ValueError, AssertionError):
+            except ValueError:
                 self.respond(400, 'Invalid status', 'text/plain; charset=utf-8')
                 return
             items = [t for t in TICKETS if status == 'all' or t['status'] == status]
