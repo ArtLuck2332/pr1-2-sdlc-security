@@ -1,0 +1,16 @@
+test_checksum (test_app.AppTests.test_checksum) ... ok
+test_explicit_validation (test_app.AppTests.test_explicit_validation) ... skipped 'Explicit validation is a planned remediation'
+test_filter (test_app.AppTests.test_filter) ... 127.0.0.1 - - [12/Dec/2026 09:09:06] "GET /tickets?status=open HTTP/1.1" 200 -
+ok
+test_health (test_app.AppTests.test_health) ... 127.0.0.1 - - [12/Dec/2026 09:09:06] "GET /health HTTP/1.1" 200 -
+ok
+test_invalid_status (test_app.AppTests.test_invalid_status) ... 127.0.0.1 - - [12/Dec/2026 09:09:06] "GET /tickets?status=invalid HTTP/1.1" 400 -
+ok
+test_missing_route (test_app.AppTests.test_missing_route) ... 127.0.0.1 - - [12/Dec/2026 09:09:06] "GET /no-such-route HTTP/1.1" 404 -
+ok
+test_security_headers (test_app.AppTests.test_security_headers) ... skipped 'Headers are a planned baseline remediation'
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.510s
+
+OK (skipped=2)

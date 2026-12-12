@@ -1,0 +1,14 @@
+=== BASELINE ===
+Bandit: 2 findings; {'HIGH': 1, 'LOW': 1}; errors=0
+B324 HIGH Use of weak MD5 hash for security. Consider usedforsecurity=False
+B101 LOW Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+ZAP: 9 alert records; {'2': 2, '1': 6, '0': 1}; riskcode 0=Info 1=Low 2=Medium 3=High
+10038 Medium (High) Content Security Policy (CSP) Header Not Set instances= 3
+10020 Medium (Medium) Missing Anti-clickjacking Header instances= 3
+90004 Low (Medium) Cross-Origin-Embedder-Policy Header Missing or Invalid instances= 3
+90004 Low (Medium) Cross-Origin-Opener-Policy Header Missing or Invalid instances= 3
+90004 Low (Medium) Cross-Origin-Resource-Policy Header Missing or Invalid instances= 4
+10063 Low (Medium) Permissions Policy Header Not Set instances= 3
+10036 Low (High) Server Leaks Version Information via "Server" HTTP Response Header Field instances= 5
+10021 Low (Medium) X-Content-Type-Options Header Missing instances= 5
+10049 Informational (Medium) Storable and Cacheable Content instances= 5

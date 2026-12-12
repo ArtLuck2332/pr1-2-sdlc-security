@@ -1,0 +1,12 @@
+{
+  "scope": "source-level markers only",
+  "checks": {
+    "source_parses": true,
+    "loopback_binding_declared": true,
+    "synthetic_data_declared": true,
+    "html_escaping_present": true,
+    "sha256_present": false,
+    "explicit_validation_present": false,
+    "security_headers_present": false
+  }
+}
